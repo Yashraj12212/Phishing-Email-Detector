@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhishLens — Offline Phishing Detector</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>PhishLens</h1>
+      <p class="subtitle">100% Local &amp; Offline Email Screenshot Analyzer — processed in RAM, never saved.</p>
+    </header>
+
+    <section id="drop-zone" class="drop-zone">
+      <input type="file" id="file-input" accept="image/png,image/jpeg,image/webp" hidden />
+      <p><strong>Drop an email screenshot here</strong>, click to browse, or press <kbd>Ctrl+V</kbd> to paste.</p>
+      <span class="hint">PNG, JPG, or WEBP (max 5 MB)</span>
+    </section>
+
+    <section id="preview-section" class="card hidden">
+      <img id="preview-img" alt="Email screenshot preview" />
+      <div class="actions">
+        <button id="analyze-btn" class="btn-primary">Analyze Screenshot</button>
+        <button id="reset-btn" class="btn-secondary">Clear</button>
+      </div>
+    </section>
+
+    <p id="status-msg" class="status hidden"></p>
+
+    <section id="results-section" class="card hidden">
+      <div id="verdict-banner" class="verdict-banner">
+        <div>
+          <span class="label">Verdict</span>
+          <h2 id="verdict-text"></h2>
+        </div>
+        <div class="score-box">
+          <span id="risk-score">0</span><small>/100</small>
+        </div>
+      </div>
+
+      <p class="meta">AI Phishing Confidence: <strong id="ml-confidence"></strong></p>
+
+      <h3>Detected Red Flags</h3>
+      <ul id="red-flags-list"></ul>
+
+      <h3>Extracted Entities</h3>
+      <div class="entities-grid">
+        <div>
+          <h4>Emails</h4>
+          <ul id="emails-list"></ul>
+        </div>
+        <div>
+          <h4>URLs</h4>
+          <ul id="urls-list"></ul>
+        </div>
+      </div>
+
+      <details>
+        <summary>View Raw OCR Text</summary>
+        <pre id="extracted-text"></pre>
+      </details>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

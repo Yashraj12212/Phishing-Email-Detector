@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+rapidocr
+onnxruntime
+transformers
+torch
+pillow
+rapidfuzz
